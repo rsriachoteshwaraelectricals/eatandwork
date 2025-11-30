@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify Your CoWork Account</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #f9fafb; margin: 0; padding: 20px; }
+        .container { max-width: 520px; margin: 40px auto; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .header { background: #0F172A; padding: 50px 40px; text-align: center; }
+        .logo { height: 80px; }
+        .content { padding: 60px 50px; text-align: center; }
+        .otp {
+          font-size: 48px;
+          font-weight: bold;
+          letter-spacing: 12px;
+          color: #14B8A6;
+          background: #f0fdfa;
+          padding: 30px;
+          border-radius: 20px;
+          margin: 40px 0;
+          border: 3px dashed #14B8A6;
+        }
+        .footer { background: #0F172A; color: white; padding: 30px; text-align: center; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1 style="color: white; margin: 0; font-size: 42px;">CoWork</h1>
+    </div>
+    <div class="content">
+        <h2 style="color: #1e293b; font-size: 32px;">Verify Your Email</h2>
+        <p style="color: #64748b; font-size: 18px; line-height: 1.6;">
+            Hi <strong th:text="${fullName}"></strong>,<br><br>
+            Welcome to CoWork! Please verify your email with the code below:
+        </p>
+
+        <div class="otp" th:text="${otp}">123456</div>
+
+        <p style="color: #64748b; font-size: 18px;">
+            This code expires in <strong>10 minutes</strong>.<br>
+            If you didn't request this, please ignore this email.
+        </p>
+    </div>
+    <div class="footer">
+        © 2025 CoWork Premium • All rights reserved<br>
+        <span th:text="${companyName}">Your Company</span>
+    </div>
+</div>
+</body>
+</html>
